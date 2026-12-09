@@ -1,7 +1,7 @@
 require("dotenv").config();
 const bcrypt = require("bcryptjs");
 const connectDatabase = require("./config/database");
-const User = require("./models/user");
+const User = require("./models/User");
 const Department = require("./models/Department");
 const ComplaintCategory = require("./models/ComplaintCategory");
 

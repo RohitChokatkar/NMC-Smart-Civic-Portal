@@ -5,7 +5,7 @@ let mongod = null;
 
 const seedInitialData = async () => {
   try {
-    const User = require("../models/user");
+    const User = require("../models/User");
     const Department = require("../models/Department");
     const ComplaintCategory = require("../models/ComplaintCategory");
 
