@@ -1,0 +1,271 @@
+/* ── Tailwind v4 entry ── */
+@import "tailwindcss";
+@import "@fontsource/inter/400.css";
+@import "@fontsource/inter/600.css";
+@import "@fontsource/inter/700.css";
+
+/*
+ * Design tokens ported from
+ * docs/design/stitch_minimalist_civic_portal/civic_portal_report_an_issue/code.html
+ * and docs/design/stitch_minimalist_civic_portal/civic_utility/DESIGN.md
+ *
+ * Naming matches the Stitch export so markup ports with minimal change.
+ */
+
+@theme {
+  /* ── Colour tokens (from code.html tailwind-config & DESIGN.md) ── */
+  --color-primary:                 #000000;
+  --color-on-primary:              #ffffff;
+  --color-primary-container:       #131b2e;
+  --color-on-primary-container:    #7c839b;
+  --color-primary-fixed:           #dae2fd;
+  --color-primary-fixed-dim:       #bec6e0;
+  --color-on-primary-fixed:        #131b2e;
+  --color-on-primary-fixed-variant:#3f465c;
+  --color-inverse-primary:         #bec6e0;
+
+  --color-secondary:               #1d4ed8;
+  --color-on-secondary:            #ffffff;
+  --color-secondary-container:     #4069f2;
+  --color-on-secondary-container:  #fffbff;
+  --color-secondary-fixed:         #dce1ff;
+  --color-secondary-fixed-dim:     #b7c4ff;
+  --color-on-secondary-fixed:      #001551;
+  --color-on-secondary-fixed-variant:#0039b5;
+
+  --color-tertiary:                #000000;
+  --color-on-tertiary:             #ffffff;
+  --color-tertiary-container:      #002115;
+  --color-on-tertiary-container:   #339471;
+  --color-tertiary-fixed:          #97f5cc;
+  --color-tertiary-fixed-dim:      #7bd8b1;
+  --color-on-tertiary-fixed:       #002115;
+  --color-on-tertiary-fixed-variant:#00513a;
+
+  --color-error:                   #ba1a1a;
+  --color-on-error:                #ffffff;
+  --color-error-container:         #ffdad6;
+  --color-on-error-container:      #93000a;
+
+  --color-surface:                 #f8f9ff;
+  --color-surface-dim:             #cbdbf5;
+  --color-surface-bright:          #f8f9ff;
+  --color-surface-container-lowest:#ffffff;
+  --color-surface-container-low:   #eff4ff;
+  --color-surface-container:       #e5eeff;
+  --color-surface-container-high:  #dce9ff;
+  --color-surface-container-highest:#d3e4fe;
+  --color-surface-variant:         #d3e4fe;
+  --color-surface-tint:            #565e74;
+  --color-on-surface:              #0b1c30;
+  --color-on-surface-variant:      #45464d;
+  --color-inverse-surface:         #213145;
+  --color-inverse-on-surface:      #eaf1ff;
+
+  --color-outline:                 #76777d;
+  --color-outline-variant:         #c6c6cd;
+
+  --color-background:              #f8f9ff;
+  --color-on-background:           #0b1c30;
+
+  /* Semantic status colours (from DESIGN.md) */
+  --color-status-emerald:          #047857;
+  --color-status-emerald-bg:       #ecfdf5;
+  --color-status-amber:            #b45309;
+  --color-status-amber-bg:         #fffbeb;
+  --color-status-danger:           #b91c1c;
+  --color-status-danger-bg:        #fef2f2;
+  --color-status-blue:             #1d4ed8;
+  --color-status-blue-bg:          #eff6ff;
+
+  /* ── Border-radius tokens ── */
+  --radius-sm:   0.125rem;
+  --radius-DEFAULT: 0.25rem;
+  --radius-md:   0.375rem;
+  --radius-lg:   0.5rem;
+  --radius-xl:   0.75rem;
+  --radius-full: 9999px;
+
+  /* ── Spacing scale base ── */
+  --spacing: 0.25rem;
+  --radius-2xl: 1rem;
+  --radius-3xl: 1.5rem;
+
+  /* ── Typography tokens ── */
+  --font-family-body: "Inter", ui-sans-serif, system-ui, -apple-system, sans-serif;
+
+  --font-size-headline-xl:        36px;
+  --font-size-headline-xl-mobile: 28px;
+  --font-size-headline-lg:        30px;
+  --font-size-headline-lg-mobile: 24px;
+  --font-size-headline-md:        20px;
+  --font-size-headline-sm:        18px;
+  --font-size-body-lg:            18px;
+  --font-size-body-md:            16px;
+  --font-size-body-sm:            14px;
+  --font-size-label-lg:           16px;
+  --font-size-label-md:           14px;
+  --font-size-label-sm:           12px;
+}
+
+/* ── Base resets inside @layer base so Tailwind utility classes take precedence ── */
+@layer base {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, system-ui, sans-serif;
+    font-size: 16px;
+    line-height: 1.75;
+    color: #0b1c30;
+    background-color: #f8f9ff;
+    min-height: 100dvh;
+    overscroll-behavior: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  /* ── Generous typography spacing for readability ── */
+  p {
+    line-height: 1.75;
+    letter-spacing: 0.01em;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    line-height: 1.3;
+    letter-spacing: -0.02em;
+  }
+}
+
+/* ── Photographic Exhibition Framing Utilities ── */
+.civic-photo-frame {
+  background: #ffffff;
+  border: 1px solid rgba(226, 232, 240, 0.95);
+  border-radius: 1.5rem;
+  padding: 0.75rem;
+  box-shadow: 0 4px 20px -2px rgba(15, 23, 42, 0.08), 0 2px 6px -1px rgba(15, 23, 42, 0.04);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.civic-photo-frame:hover {
+  box-shadow: 0 12px 28px -4px rgba(15, 23, 42, 0.12), 0 4px 12px -2px rgba(15, 23, 42, 0.06);
+  border-color: rgba(148, 163, 184, 0.6);
+}
+
+.civic-photo-viewport {
+  border-radius: 1rem;
+  overflow: hidden;
+  position: relative;
+  border: 1px solid rgba(226, 232, 240, 0.85);
+  box-shadow: inset 0 2px 4px 0 rgba(0, 0, 0, 0.06);
+}
+
+/* ── Typography utility classes ── */
+.text-headline-xl {
+  font-size: var(--font-size-headline-xl);
+  font-weight: 700;
+  line-height: 48px;
+  letter-spacing: -0.025em;
+}
+.text-headline-xl-mobile {
+  font-size: var(--font-size-headline-xl-mobile);
+  font-weight: 700;
+  line-height: 36px;
+  letter-spacing: -0.02em;
+}
+.text-headline-lg {
+  font-size: var(--font-size-headline-lg);
+  font-weight: 700;
+  line-height: 38px;
+  letter-spacing: -0.02em;
+}
+.text-headline-lg-mobile {
+  font-size: var(--font-size-headline-lg-mobile);
+  font-weight: 600;
+  line-height: 32px;
+  letter-spacing: -0.015em;
+}
+.text-headline-md {
+  font-size: var(--font-size-headline-md);
+  font-weight: 600;
+  line-height: 28px;
+  letter-spacing: -0.01em;
+}
+.text-headline-sm {
+  font-size: var(--font-size-headline-sm);
+  font-weight: 600;
+  line-height: 26px;
+  letter-spacing: 0em;
+}
+.text-body-lg {
+  font-size: var(--font-size-body-lg);
+  font-weight: 400;
+  line-height: 28px;
+}
+.text-body-md {
+  font-size: var(--font-size-body-md);
+  font-weight: 400;
+  line-height: 24px;
+}
+.text-body-sm {
+  font-size: var(--font-size-body-sm);
+  font-weight: 400;
+  line-height: 20px;
+}
+.text-label-lg {
+  font-size: var(--font-size-label-lg);
+  font-weight: 600;
+  line-height: 24px;
+}
+.text-label-md {
+  font-size: var(--font-size-label-md);
+  font-weight: 600;
+  line-height: 20px;
+  letter-spacing: 0.01em;
+}
+.text-label-sm {
+  font-size: var(--font-size-label-sm);
+  font-weight: 600;
+  line-height: 16px;
+  letter-spacing: 0.025em;
+}
+
+/* Tabular numbers for IDs, dates, billing */
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* ── Safe-area helpers ── */
+.pb-safe { padding-bottom: env(safe-area-inset-bottom, 0px); }
+.pt-safe { padding-top: env(safe-area-inset-top, 0px); }
+
+/* ── Material Symbols icon sizing defaults ── */
+.material-symbols-outlined {
+  font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+  font-size: 24px;
+  vertical-align: middle;
+}
+
+/* ── Leaflet fix for Vite (marker icons) ── */
+.leaflet-default-icon-path {
+  background-image: url("https://unpkg.com/leaflet@1.9.4/dist/images/marker-icon.png");
+}
+
+/* ── Focus ring for keyboard accessibility ── */
+:focus-visible {
+  outline: 3px solid var(--color-secondary);
+  outline-offset: 2px;
+}
+
+/* ── Scrollbar hide (matches design) ── */
+::-webkit-scrollbar { display: none; }
+* { scrollbar-width: none; }
